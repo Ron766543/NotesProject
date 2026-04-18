@@ -30,7 +30,7 @@ A simple ReactJS Notes Application with **localStorage persistence**, **validati
 1. Clone the repository:
 
  <pre>
-   git clone https://github.com/your-username/notes-project.git
+   git clone https://github.com/Ron766543/NotesProject.git
 </pre>
 
 2. Navigate to project folder:
