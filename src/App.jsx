@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { X } from "lucide-react";
 
 const App = () => {
@@ -8,6 +8,11 @@ const App = () => {
 
   const loaded = (e) => {
     e.preventDefault();
+
+    if (!heading.trim() && !details.trim()) {
+      alert("Note cannot be empty!");
+      return;
+    }
 
     const copyNotes = [...notes];
 
@@ -23,6 +28,20 @@ const App = () => {
     copyNotes.splice(idx, 1);
     setNotes(copyNotes);
   };
+
+  // notes loaded from localStorage 
+  useEffect(() => {
+    const savedNotes = localStorage.getItem("notes");
+    if (savedNotes) {
+      setNotes(JSON.parse(savedNotes));
+    }
+  }, []);
+
+  // Save notes to localStorage whenever notes change
+  useEffect(() => {
+    localStorage.setItem("notes", JSON.stringify(notes));
+  }, [notes]);
+
 
   return (
     <div className="sm:h-full lg:h-screen lg:flex flex-wrap bg-black text-white pb-3">
